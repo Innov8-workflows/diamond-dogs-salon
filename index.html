@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Dogs Salon | Professional Dog Grooming in Derbyshire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Josefin Sans', sans-serif; color: #333; }
+        h1, h2, h3 { font-family: 'Crimson Pro', serif; }
+
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.97); box-shadow: 0 2px 20px rgba(0,0,0,0.08); z-index: 1000; }
+        .nav-inner { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+        .nav-logo { font-family: 'Josefin Sans', sans-serif; font-size: 1.5rem; font-weight: 700; color: #2d2d2d; letter-spacing: 2px; text-transform: uppercase; }
+        .nav-logo span { color: #c9a84c; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #444; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; letter-spacing: 1px; text-transform: uppercase; }
+        .nav-links a:hover { color: #c9a84c; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { width: 26px; height: 3px; background: #2d2d2d; border-radius: 2px; }
+
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(160deg, #1a1a1a 0%, #2d2d2d 50%, #444 100%); color: #fff; padding: 120px 24px 80px; position: relative; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.12) 0%, transparent 70%); }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 16px; position: relative; }
+        .hero h1 span { color: #c9a84c; }
+        .hero p { font-size: 1.15rem; font-weight: 300; max-width: 600px; margin: 0 auto 28px; opacity: 0.85; position: relative; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); padding: 10px 24px; border-radius: 50px; font-size: 0.95rem; position: relative; }
+        .stars { color: #c9a84c; }
+        .btn { display: inline-block; padding: 14px 36px; background: #c9a84c; color: #1a1a1a; font-weight: 700; text-decoration: none; border-radius: 50px; transition: transform 0.3s, box-shadow 0.3s; margin-top: 24px; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem; position: relative; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+        section { padding: 80px 24px; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 48px; color: #2d2d2d; }
+
+        .services { background: #fafaf7; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; max-width: 1100px; margin: auto; }
+        .service-card { background: #fff; padding: 36px 28px; border-radius: 12px; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.06); transition: transform 0.3s; border: 1px solid #f0ece0; }
+        .service-card:hover { transform: translateY(-4px); border-color: #c9a84c; }
+        .service-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .service-card h3 { margin-bottom: 10px; color: #2d2d2d; }
+        .service-card p { color: #666; line-height: 1.6; }
+
+        .reviews { background: #fff; }
+        .review-feature { max-width: 700px; margin: auto; background: linear-gradient(135deg, #1a1a1a, #2d2d2d); padding: 56px 48px; border-radius: 16px; text-align: center; color: #fff; position: relative; overflow: hidden; }
+        .review-feature::before { content: ''; position: absolute; top: -2px; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #c9a84c, #e8d48b, #c9a84c); }
+        .review-feature .stars { font-size: 1.4rem; display: block; margin-bottom: 20px; }
+        .review-feature p { font-style: italic; line-height: 1.8; font-size: 1.2rem; margin-bottom: 16px; opacity: 0.9; font-family: 'Crimson Pro', serif; }
+        .review-feature .reviewer { font-weight: 600; color: #c9a84c; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; }
+        .review-source { margin-top: 8px; color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+
+        .about { background: #2d2d2d; color: #fff; text-align: center; }
+        .about .section-title { color: #c9a84c; }
+        .about p { max-width: 700px; margin: 0 auto; line-height: 1.8; font-weight: 300; font-size: 1.05rem; opacity: 0.85; }
+
+        .contact { background: #fafaf7; }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: auto; }
+        .contact-info h3 { color: #2d2d2d; font-size: 1.3rem; margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 14px; line-height: 1.7; color: #555; }
+        .contact-info a { color: #b8942f; text-decoration: none; font-weight: 700; }
+        .info-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+        .info-icon { font-size: 1.3rem; }
+        .map-container { border-radius: 12px; overflow: hidden; min-height: 350px; }
+        .map-container iframe { width: 100%; height: 100%; min-height: 350px; border: 0; }
+
+        footer { background: #111; color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; }
+        footer a { color: #c9a84c; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; flex-direction: column; padding: 20px 24px; gap: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .review-feature { padding: 36px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <div class="nav-logo">Diamond <span>Dogs</span></div>
+        <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Diamond <span>Dogs</span> Salon</h1>
+        <p>Premium dog grooming in Derbyshire. Brilliant service and the perfect cut, every single time.</p>
+        <div class="hero-badge">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 rating &bull; 14 reviews
+        </div>
+        <br>
+        <a href="tel:07881911869" class="btn">Call 07881 911869</a>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">&#128704;</div>
+            <h3>Full Groom</h3>
+            <p>A complete grooming experience including bath, blow-dry, and a perfect, precision cut tailored to your dog.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#9986;</div>
+            <h3>Precision Styling</h3>
+            <p>Expert breed-specific styling and custom cuts to keep your dog looking their absolute best.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#128062;</div>
+            <h3>Bath &amp; Brush</h3>
+            <p>A thorough wash, condition, and brush-out to maintain coat health and keep your dog comfortable.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#10024;</div>
+            <h3>Finishing Touches</h3>
+            <p>Nail trimming, ear cleaning, and coat conditioning for a polished, complete finish.</p>
+        </div>
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <h2 class="section-title">Client Testimonial</h2>
+    <div class="review-feature">
+        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <p>"Brilliant service and always a perfect cut."</p>
+        <span class="reviewer">Verified Google Review</span>
+        <div class="review-source">One of 14 five-star reviews</div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">The Diamond Standard</h2>
+    <p>Diamond Dogs Salon delivers a premium grooming experience in Derbyshire. With a perfect 5.0-star rating and a loyal client base, we pride ourselves on brilliant service and consistently perfect results. Every dog leaves looking their very best.</p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Book Your Appointment</h2>
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <h3>Contact Details</h3>
+            <div class="info-item">
+                <span class="info-icon">&#128205;</span>
+                <p>Longcourse Ln, Derbyshire</p>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">&#128222;</span>
+                <p><a href="tel:07881911869">07881 911869</a></p>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">&#128062;</span>
+                <p>Call to book your dog's next grooming appointment</p>
+            </div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9600!2d-1.4000!3d53.0500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sLongcourse+Ln%2C+Derbyshire!5e0!3m2!1sen!2suk!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Diamond Dogs Salon. All rights reserved.</p>
+    <p style="margin-top: 8px;">Website by <a href="https://innov8workflows.com" target="_blank">Innov8 Workflows</a></p>
+</footer>
+
+</body>
+</html>
